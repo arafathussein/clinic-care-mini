@@ -1,0 +1,19 @@
+# Navigate to your backend folder
+cd backend
+
+# Create the virtual environment
+python -m venv venv
+
+# Activate it
+.\venv\Scripts\activate
+
+pip install fastapi uvicorn sqlalchemy python-jose[cryptography] passlib[bcrypt]
+
+uvicorn main:app --reload
+
+
+From fronend
+npm run dev
+
+Open url on browser:
+http://localhost:5173/
