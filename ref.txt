@@ -1,0 +1,33 @@
+COMMANDS:
+python -m pip install fastapi uvicorn sqlalchemy "passlib[bcrypt]" "python-jose[cryptography]" python-multipart
+
+    1. The Core Engine
+        python -m pip: This is the safest way to run pip on Windows. The -m stands for "module." It ensures you are using the version of pip tied specifically to the Python installation you have open.
+        install: The instruction to download and save these libraries into your project's environment.
+
+    2. The Web Layer
+        fastapi: The actual framework. It handles the routing (e.g., what happens when someone visits /login), data validation, and documentation.
+        uvicorn: FastAPI is like a car engine; it needs a chassis to move. Uvicorn is the ASGI server that actually runs the code and listens for incoming requests from your Vue 3 frontend.
+
+    3. The Database Layer
+        sqlalchemy: Since you are using SQLite, you need a way to talk to it. SQLAlchemy is an ORM (Object Relational Mapper). It lets you treat database rows like Python objects, so you don't have to write raw SQL strings like INSERT INTO users....
+
+    4. The Security Layer (JWT & Passwords)
+        "passlib[bcrypt]": This is for Password Hashing. You should never store a user's real password in SQLite. This library turns "Password123" into a long, unreadable string of gibberish that only the computer can verify.
+        "python-jose[cryptography]": This handles the JWT (JSON Web Tokens). When a user logs in, this library "signs" a digital ticket (the token) that proves the user is who they say they are.
+        python-multipart: This is a small helper library. It allows FastAPI to understand "Form Data" (the way browsers traditionally send login credentials).
+
+python -m pip install fastapi uvicorn sqlalchemy "passlib[bcrypt]" "python-jose[cryptography]" python-multipart
+
+    The Backend Workflow
+    FastAPI & Uvicorn: They sit at the front door, waiting for your Vue 3 app to send a request (like a login attempt).
+    Passlib: It takes the password the user typed and turns it into a "hash" (a secure code) to compare it against what's in your database.
+    SQLAlchemy: It acts as the translator. It takes your Python code and translates it into the language SQLite understands.
+    Python-Jose: If the login is successful, this library creates the JWT (JSON Web Token)—think of it as a digital "VIP Pass" that the user carries around to stay logged in.
+
+
+
+
+
+
+
